@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Thanks for agreeing to marry me ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- START SCREEN FOR MUSIC -->
+
+<div id="startScreen">
+
+<h1>Click to start our story ❤️</h1>
+<button onclick="startSite()">Start</button>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="Kyon.mp4" type="audio/mp4">
+</audio>
+
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+
+<h1>Thanks for agreeing to marry me ❤️</h1>
+<h2>15 March 2025</h2>
+
+<p>I still don't know why you think I am a 10.</p>
+
+<button onclick="nextPage()">Next →</button>
+
+</section>
+
+
+
+<!-- PAGE 2 -->
+
+<section class="page">
+
+<h2>Our Story</h2>
+
+<p>
+Thanks for not dumping me after all the dumb things I do.
+Also thanks for letting me witness the greatest drunk in action.
+</p>
+
+<button onclick="nextPage()">Next →</button>
+
+</section>
+
+
+
+<!-- PAGE 3 -->
+
+<section class="page">
+
+<h2>The Greatest Day in Humanity</h2>
+
+<p>
+15 March 2025.
+Still surprised you said yes honestly.
+</p>
+
+<button onclick="nextPage()">Next →</button>
+
+</section>
+
+
+
+<!-- MEMORIES PAGE -->
+
+<section class="page">
+
+<h2>Hottest and Homeless</h2>
+
+<div class="memory-buttons">
+
+<button onclick="openImgFromButton('MeWhenIFoundOutYouLikedMe.jpeg')">
+Me When I Found Out You Liked Me
+</button>
+
+<button onclick="openImgFromButton('Iconic.jpeg')">
+Iconic
+</button>
+
+<button onclick="openImgFromButton('Cute.jpeg')">
+Cute
+</button>
+
+<button onclick="openImgFromButton('MotiMahal.jpeg')">
+Moti Mahal
+</button>
+
+<button onclick="openImgFromButton('Museum.jpeg')">
+Museum
+</button>
+
+<button onclick="openImgFromButton('BestDayOfMyLife.jpeg')">
+Best Day Of My Life
+</button>
+
+</div>
+
+<button onclick="nextPage()">Next →</button>
+
+</section>
+
+
+
+<!-- LETTER -->
+
+<section class="page">
+
+<h2>A Letter To You</h2>
+
+<p>
+If you ever see this years from now,
+I hope we laugh about how dramatic this website is.
+
+But this is my apology for being a bad boyfriend.
+</p>
+
+<button onclick="nextPage()">Next →</button>
+
+</section>
+
+
+
+<!-- REASONS PAGE -->
+
+<section class="page">
+
+<h2>Reasons Why Pratiksha (the most out of league woman in this world) Should Marry Prakhar (homeless)</h2>
+
+<p>Bang(her) pickup lines. (Hopefully fulfilled this)</p>
+<p>Will keep hitting (on) you(r) (ass). (Plan to do it way more)</p>
+<p>Is willing to watch all Twilight movies. (Only for you)</p>
+<p>Would work out with you (naked, please). (The recommendation is to increase the frequency)</p>
+<p>Is really good at auto-mating for eternity. (Agreed)</p>
+<p>Would always apologise first so you could go on as many dates as you want. (You only want to stay in now)</p>
+<p>Would always love to explore you by going down on you. (Top 3 experiences of all time, 10/10 recommended)</p>
+<p>Would always take your clothes off (at your service, Madame Antoinette). (Love doing this, still think you should never wear clothes only)</p>
+<p>Pratiksha thinks he’s a 10 (hehehe) so no other reason should even matter. (HEHEHEHE)</p>
+
+<button onclick="nextPage()">Next →</button>
+
+</section>
+
+
+
+<!-- FINAL PAGE -->
+
+<section class="page proposal">
+
+<h1>One Last Question...</h1>
+
+<h2>Will you marry me? 💍</h2>
+
+<button class="yes" onclick="yesAnswer()">YES ❤️</button>
+<button class="no" onmouseover="moveButton()">NO 😡</button>
+
+<p id="response"></p>
+
+</section>
+
+
+
+<!-- IMAGE POPUP -->
+
+<div class="popup" id="popup">
+<span onclick="closeImg()">×</span>
+<img id="popupImg">
+</div>
+
+
+
+<!-- CONFETTI + HEARTS -->
+
+<canvas id="confetti"></canvas>
+<div id="hearts"></div>
+
+
+
+<script>
+
+function startSite(){
+
+document.getElementById("startScreen").style.display="none";
+document.getElementById("bgMusic").play();
+
+}
+
+let currentPage = 0;
+let pages = document.querySelectorAll(".page");
+
+function nextPage(){
+
+pages[currentPage].classList.remove("active");
+currentPage++;
+pages[currentPage].classList.add("active");
+
+}
+
+
+
+function openImgFromButton(imageName){
+
+document.getElementById("popup").style.display="flex";
+document.getElementById("popupImg").src=imageName;
+
+}
+
+function closeImg(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+
+
+function moveButton(){
+
+var button=document.querySelector(".no");
+
+var x=Math.random()*300-150;
+var y=Math.random()*300-150;
+
+button.style.transform=`translate(${x}px,${y}px)`;
+
+}
+
+
+
+function yesAnswer(){
+
+document.getElementById("response").innerHTML =
+"💍 SHE SAID YES!!! 💍";
+
+launchConfetti();
+launchHearts();
+
+}
+
+
+
+/* CONFETTI */
+
+function launchConfetti(){
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+for(let i=0;i<150;i++){
+
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+4
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="pink";
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+ctx.fill();
+
+p.y+=2;
+
+if(p.y>canvas.height){
+
+p.y=0;
+p.x=Math.random()*canvas.width;
+
+}
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+}
+
+
+
+/* FLOATING HEARTS */
+
+function launchHearts(){
+
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+hearts.appendChild(heart);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
